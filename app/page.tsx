@@ -8,5 +8,6 @@ export default function Accueil() {
       <h1>Accueil</h1>
       <Link href="/connexion">Connexion</Link>
     </div>
+
   );
 }
