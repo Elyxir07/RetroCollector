@@ -1,5 +1,129 @@
-body
-{
-  background-color: var(--background);
-  font-family: Arial;
+@import url("https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Press+Start+2P&display=swap");
+
+/* Fond de la page */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: url("/backgrounds.jpeg") center / cover no-repeat;
+}
+
+/* Page d'accueil */
+.accueil {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.accueil h1 {
+  margin: 2vw 0 0;
+  font-family: "Press Start 2P", monospace;
+  font-size: 1.9vw;
+  font-weight: 400;
+  letter-spacing: 0.45em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0.2vw 0.2vw 0 #2b3a4a;
+  text-align: center;
+}
+
+.consoles {
+  display: flex;
+  justify-content: center;
+  gap: 7vw;
+}
+
+/* La coque (image) */
+.gameboy {
+  position: relative;
+  width: 38vw;
+  aspect-ratio: 1680 / 2210;
+  background-size: contain;
+  background-repeat: no-repeat;
+  container-type: inline-size; /* permet d'utiliser cqw = 1% de la largeur de la console */
+}
+
+/* L'écran vert posé sur l'image */
+.gameboy-ecran {
+  position: absolute;
+  left: 30.4%;
+  top: 17.4%;
+  width: 38.1%;
+  height: 30.8%;
+  background: #adc29a;
+  padding: 1.2cqw;
+  box-sizing: border-box;
+  overflow: hidden;
+  font-family: "Chakra Petch", sans-serif;
+  color: #2b3a4a;
+}
+
+.gameboy-inscription .gameboy-ecran {
+  height: 34%;
+}
+
+/* Le formulaire remplit tout l'écran */
+.gameboy-ecran form {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.gameboy-ecran h2 {
+  margin: 0;
+  padding: 0.5cqw;
+  text-align: center;
+  font-size: 3cqw;
+  font-weight: 700;
+  text-transform: uppercase;
+  border: 0.5cqw double #2b3a4a;
+  background: #c8dcb4;
+}
+
+.gameboy-ecran label {
+  font-size: 2cqw;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.gameboy-ecran input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.4cqw 1cqw;
+  font-family: inherit;
+  font-size: 2.2cqw;
+  color: #2b3a4a;
+  background: #c8dcb4;
+  border: 0.4cqw solid #2b3a4a;
+  border-radius: 0;
+  outline: none;
+}
+
+.gameboy-ecran input::placeholder {
+  color: #2b3a4a;
+  opacity: 0.8;
+}
+
+.gameboy-ecran button {
+  align-self: center;
+  padding: 0.4cqw 3cqw;
+  font-family: inherit;
+  font-size: 2.6cqw;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #2b3a4a;
+  background: #b8cca4;
+  border: 0.4cqw solid #2b3a4a;
+  box-shadow: 0.5cqw 0.5cqw 0 #2b3a4a;
+  cursor: pointer;
+}
+
+.gameboy-ecran p {
+  margin: 0;
+  text-align: center;
+  font-size: 1.9cqw;
+  text-transform: uppercase;
+  opacity: 0.8;
 }

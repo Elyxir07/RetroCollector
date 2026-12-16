@@ -1,15 +1,27 @@
-import Link from "next/link";
+//! Page d'accueil : titre + 2 Game Boy côte à côte
 import type { Metadata } from "next";
+import GameBoy from "@/components/GameBoy";
+import FormConnexion from "@/components/FormConnexion";
+import FormInscription from "@/components/FormInscription";
 
 export const metadata: Metadata = {
-  title: "Connexion",
+  title: "Bienvenue sur Retro Collector",
 };
 
-export default function Connexion() {
+export default function Accueil() {
   return (
-    <div>
-      <h1>Connexion</h1>
-      <Link href="/">Accueil</Link>
-    </div>
+    <main className="accueil">
+      <h1>Bienvenue sur Retro Collector</h1>
+
+      <div className="consoles">
+        <GameBoy image="/gameboy-connexion.png" variante="connexion">
+          <FormConnexion />
+        </GameBoy>
+
+        <GameBoy image="/gameboy-inscription.png" variante="inscription">
+          <FormInscription />
+        </GameBoy>
+      </div>
+    </main>
   );
 }
