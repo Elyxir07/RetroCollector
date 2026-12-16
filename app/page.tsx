@@ -1,12 +1,6 @@
-'use client';
-import Link from "next/link";
-import { useState } from "react";
+import { redirect } from "next/navigation";
 
-export default function Accueil() {
-  return (
-    <div>
-      <h1>Accueil</h1>
-      <Link href="/connexion">Connexion</Link>
-    </div>
-  );
+export default function Accueil() 
+{
+  redirect("/connexion");
 }
