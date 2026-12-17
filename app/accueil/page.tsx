@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ViewTransition } from "react";
+import BoutonDeconnexion from "@/components/BoutonDeconnexion";
 
 export default function AccueilMembre() {
   return (

@@ -30,4 +30,4 @@ function verifierAdmin(req, res, next) {
   });
 }
 
-module.exports = { verifierAdmin };
+module.exports = { verifierAdmin, verifierConnexion };

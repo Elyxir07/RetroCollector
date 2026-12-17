@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import BoutonDeconnexion from "@/components/BoutonDeconnexion";
 
 type JeuCollection = {
   id: number;
@@ -280,6 +281,7 @@ export default function CollectionAdmin() {
             <span aria-current="page">Collection</span>
             <Link href="/liste/jeux">Catalogue</Link>
             <Link href="/accueil/admin#demandes">Admin</Link>
+            <BoutonDeconnexion />
           </nav>
 
           <div className="collection-contenu">
