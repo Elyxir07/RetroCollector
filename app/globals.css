@@ -591,9 +591,298 @@ body {
   text-transform: none;
 }
 
+.collection-contenu {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto auto auto;
+  align-content: start;
+  gap: clamp(0.75rem, 1.5vw, 1.4rem);
+  min-height: 0;
+}
+
+.collection-entete {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.25rem 0.25rem 0.6rem;
+  border-bottom: 4px double #744b65;
+}
+
+.collection-entete h1,
+.collection-entete p,
+.collection-section-entete h2 {
+  margin: 0;
+}
+
+.collection-entete h1 {
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+  text-transform: uppercase;
+}
+
+.collection-entete p {
+  font-weight: 700;
+  text-align: right;
+}
+
+.collection-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.collection-action,
+.collection-export summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.7rem;
+  border: 2px solid #2b3a4a;
+  color: #2b3a4a;
+  background: #f0ede2;
+  font: inherit;
+  font-size: clamp(0.7rem, 0.9vw, 0.85rem);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  box-shadow: 0.2rem 0.2rem 0 #744b65;
+  cursor: pointer;
+}
+
+.collection-action-jeu {
+  background: #e8b44a;
+}
+
+.collection-action-console {
+  background: #f0bb37;
+}
+
+.collection-export {
+  position: relative;
+}
+
+.collection-export summary {
+  list-style: none;
+}
+
+.collection-export summary::-webkit-details-marker {
+  display: none;
+}
+
+.collection-export > div {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  z-index: 2;
+  display: grid;
+  min-width: 100%;
+  gap: 0.35rem;
+  padding: 0.4rem;
+  border: 2px solid #2b3a4a;
+  background: #eeeade;
+  box-shadow: 0.2rem 0.2rem 0 #744b65;
+}
+
+.admin-console .collection-export button {
+  padding: 0.45rem 0.65rem;
+  white-space: nowrap;
+}
+
+.collection-section {
+  display: flex;
+  min-width: 0;
+  min-height: 360px;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: clamp(0.55rem, 1vw, 0.9rem);
+  border: 4px solid #2b3a4a;
+  border-radius: 0.55rem;
+  background: #eeeade;
+  box-shadow: 0.3rem 0.3rem 0 #744b65;
+}
+
+.collection-section-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 3px double #744b65;
+  text-transform: uppercase;
+}
+
+.collection-section-entete span {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.collection-grille {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(180px, auto);
+  align-content: start;
+  gap: 0.65rem;
+}
+
+.collection-carte {
+  display: grid;
+  grid-template-columns: minmax(70px, 0.65fr) minmax(0, 1.35fr);
+  align-items: stretch;
+  gap: clamp(0.45rem, 0.8vw, 0.8rem);
+  min-width: 0;
+  min-height: 180px;
+  padding: 0.55rem;
+  border: 2px solid #2b3a4a;
+  border-radius: 0.35rem;
+  background: #f7f4e8;
+}
+
+.collection-visuel {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.35rem;
+  border: 2px solid #768163;
+  background-color: #b3c18f;
+  background-image:
+    linear-gradient(rgba(43, 58, 74, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(43, 58, 74, 0.08) 1px, transparent 1px);
+  background-size: 10px 10px;
+  text-align: center;
+}
+
+.collection-visuel img {
+  width: clamp(48px, 5vw, 78px);
+  height: clamp(48px, 5vw, 78px);
+  object-fit: contain;
+}
+
+.collection-visuel span {
+  font-size: clamp(0.55rem, 0.7vw, 0.7rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.collection-carte-infos {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.collection-carte-infos h3 {
+  margin: 0;
+  font-size: clamp(0.78rem, 1vw, 1rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.collection-console-nom {
+  margin: 0;
+  color: #536147;
+  font-size: 0.72rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.collection-carte-infos dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.3rem 0.5rem;
+  margin: 0;
+}
+
+.collection-carte-infos dl div {
+  min-width: 0;
+}
+
+.collection-carte-infos dt {
+  color: #536147;
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.collection-carte-infos dd {
+  margin: 0;
+  font-size: 0.72rem;
+  overflow-wrap: anywhere;
+}
+
+.collection-carte-infos > strong {
+  margin-top: auto;
+  font-size: clamp(0.72rem, 0.85vw, 0.9rem);
+}
+
+.collection-pagination {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+
+.admin-console .collection-pagination button {
+  min-width: 2.2rem;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.collection-pagination-ellipsis {
+  display: grid;
+  min-width: 1.2rem;
+  place-items: center;
+  color: #536147;
+  font-weight: 700;
+}
+
+.admin-console .collection-pagination button[aria-current="page"] {
+  color: #2b3a4a;
+  background: #b7ce71;
+}
+
+.admin-console .collection-pagination button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.collection-vide {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  margin: 0;
+  font-weight: 700;
+}
+
 @media (max-width: 1050px) {
   .admin-contenu {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .collection-contenu {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .collection-entete {
+    grid-column: auto;
+  }
+
+  .collection-actions {
+    grid-column: auto;
   }
 }
 
@@ -673,6 +962,44 @@ body {
   .admin-donut {
     width: min(280px, 72%);
     max-width: 100%;
+  }
+
+  .collection-entete {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .collection-entete p {
+    text-align: left;
+  }
+
+  .collection-section {
+    min-height: 0;
+  }
+
+  .collection-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .collection-action,
+  .collection-export summary {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .collection-export > div {
+    right: 0;
+    left: auto;
+  }
+
+  .collection-grille {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+  }
+
+  .collection-carte {
+    min-height: 145px;
   }
 }
 

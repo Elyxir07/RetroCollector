@@ -63,6 +63,7 @@ CREATE TABLE IF NOT EXISTS `consoles` (
   `prix_marche` decimal(10,2) NOT NULL,
   `couleurs` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `id_etat` int NOT NULL,
+  `image_url` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   PRIMARY KEY (`id_consoles`),
   KEY `fk_consoles_etat` (`id_etat`)
 ) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -120,6 +121,7 @@ CREATE TABLE IF NOT EXISTS `jeux` (
   `prix_marche` decimal(10,2) NOT NULL,
   `id_categories` int NOT NULL,
   `id_etat` int NOT NULL,
+  `image_url` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   PRIMARY KEY (`id_jeux`),
   KEY `fk_jeux_categories` (`id_categories`),
   KEY `fk_jeux_etat` (`id_etat`)
