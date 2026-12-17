@@ -202,6 +202,53 @@ app.get("/admin/inscriptions", verifierAdmin, (req, res) => {
   });
 });
 
+// Retourne les jeux et consoles de la collection pour les administrateurs.
+app.get("/admin/collection", verifierAdmin, (req, res) => {
+  const sqlJeux =
+    "SELECT j.id_jeux, j.nom, j.image_url, DATE_FORMAT(j.annee, '%Y') AS annee, j.prix_achat, j.prix_marche, ca.libelle AS categorie, e.libelle AS etat, COALESCE(GROUP_CONCAT(DISTINCT c.nom ORDER BY c.nom SEPARATOR '||'), '') AS consoles FROM jeux j JOIN categories ca ON ca.id_categories = j.id_categories JOIN etat e ON e.id_etat = j.id_etat LEFT JOIN posseder p ON p.id_jeux = j.id_jeux LEFT JOIN consoles c ON c.id_consoles = p.id_consoles GROUP BY j.id_jeux, j.nom, j.image_url, j.annee, j.prix_achat, j.prix_marche, ca.libelle, e.libelle ORDER BY j.nom";
+  const sqlConsoles =
+    "SELECT c.id_consoles, c.nom, c.image_url, DATE_FORMAT(c.annee, '%Y') AS annee, c.prix_achat, c.prix_marche, c.couleurs, e.libelle AS etat, COUNT(DISTINCT p.id_jeux) AS nombre_jeux FROM consoles c JOIN etat e ON e.id_etat = c.id_etat LEFT JOIN posseder p ON p.id_consoles = c.id_consoles GROUP BY c.id_consoles, c.nom, c.image_url, c.annee, c.prix_achat, c.prix_marche, c.couleurs, e.libelle ORDER BY c.nom";
+
+  config.query(sqlJeux, (jeuxErr, lignesJeux) => {
+    if (jeuxErr) {
+      console.error("Erreur lors du chargement des jeux de la collection.");
+      return res.json({ error: "Impossible de charger les jeux" });
+    }
+
+    config.query(sqlConsoles, (consolesErr, lignesConsoles) => {
+      if (consolesErr) {
+        console.error("Erreur lors du chargement des consoles de la collection.");
+        return res.json({ error: "Impossible de charger les consoles" });
+      }
+
+      return res.json({
+        jeux: lignesJeux.map((jeu) => ({
+          id: Number(jeu.id_jeux),
+          nom: jeu.nom,
+          image_url: jeu.image_url || null,
+          annee: jeu.annee,
+          prix_achat: Number(jeu.prix_achat),
+          prix_marche: Number(jeu.prix_marche),
+          categorie: jeu.categorie,
+          etat: jeu.etat,
+          consoles: jeu.consoles ? jeu.consoles.split("||") : [],
+        })),
+        consoles: lignesConsoles.map((consoleInfo) => ({
+          id: Number(consoleInfo.id_consoles),
+          nom: consoleInfo.nom,
+          image_url: consoleInfo.image_url || null,
+          annee: consoleInfo.annee,
+          prix_achat: Number(consoleInfo.prix_achat),
+          prix_marche: Number(consoleInfo.prix_marche),
+          couleurs: consoleInfo.couleurs,
+          etat: consoleInfo.etat,
+          nombre_jeux: Number(consoleInfo.nombre_jeux),
+        })),
+      });
+    });
+  });
+});
+
 // Active le compte visiteur choisi par l'administrateur.
 app.post("/admin/inscriptions/:id/valider", verifierAdmin, (req, res) => {
   const idUtilisateur = Number(req.params.id);
