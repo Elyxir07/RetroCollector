@@ -13,6 +13,7 @@ export default function FormConnexion() {
   const router = useRouter();
   const [erreur, setErreur] = useState("");
   const [enCours, setEnCours] = useState(false);
+  const [transitionEnCours, setTransitionEnCours] = useState(false);
 
   // Envoie les identifiants au serveur Express, sans accéder à MySQL depuis le navigateur.
   async function seConnecter(event: FormEvent<HTMLFormElement>) {
@@ -52,7 +53,21 @@ export default function FormConnexion() {
 
       // Le jeton sert aux appels admin ; le serveur vérifie aussi le rôle.
       sessionStorage.setItem("retrocollector-token", resultat.token);
-      router.replace(resultat.role === 1 ? "/accueil/admin" : "/accueil");
+      const destination = resultat.role === 1 ? "/accueil/admin" : "/accueil";
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        router.replace(destination);
+        return;
+      }
+
+      setTransitionEnCours(true);
+      document.documentElement.classList.add("retro-booting");
+      window.setTimeout(() => {
+        router.replace(destination);
+        window.setTimeout(() => {
+          document.documentElement.classList.remove("retro-booting");
+        }, 900);
+      }, 1250);
     } catch {
       setErreur("Impossible de contacter l'API. Vérifie qu'elle est démarrée.");
     } finally {
@@ -83,8 +98,12 @@ export default function FormConnexion() {
         required
       />
 
-      <button type="submit" disabled={enCours}>
-        {enCours ? "Connexion..." : "Se connecter"}
+      <button type="submit" disabled={enCours || transitionEnCours}>
+        {transitionEnCours
+          ? "Ouverture de la cartouche..."
+          : enCours
+            ? "Connexion..."
+            : "Se connecter"}
       </button>
 
       {erreur && <p role="alert">{erreur}</p>}

@@ -54,6 +54,15 @@ export default function FormInscription() {
       }
 
       setMessage(resultat.message || "Inscription réussie.");
+      const gameboy = form.closest(".gameboy-inscription");
+      if (gameboy) {
+        gameboy.classList.remove("gameboy-success");
+        requestAnimationFrame(() => gameboy.classList.add("gameboy-success"));
+        window.setTimeout(
+          () => gameboy.classList.remove("gameboy-success"),
+          1000,
+        );
+      }
       form.reset();
     } catch {
       setErreur("Impossible de contacter l'API. Vérifie qu'elle est démarrée.");

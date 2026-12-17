@@ -1017,6 +1017,26 @@ body {
   background-size: contain;
   background-repeat: no-repeat;
   container-type: inline-size; /* permet d'utiliser cqw = 1% de la largeur de la console */
+  transform-origin: center;
+  animation: gameboy-enter 850ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  transition:
+    transform 380ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 380ms ease;
+  will-change: transform, opacity, filter;
+}
+
+.gameboy-inscription {
+  animation-delay: 140ms;
+}
+
+.gameboy:hover {
+  z-index: 1;
+  transform: translateY(-0.65rem) scale(1.015) rotate(-0.45deg);
+  filter: drop-shadow(0 1.2rem 1.2rem rgba(17, 26, 42, 0.35));
+}
+
+.gameboy-inscription:hover {
+  transform: translateY(-0.65rem) scale(1.015) rotate(0.45deg);
 }
 
 /* L'écran vert posé sur l'image */
@@ -1030,8 +1050,41 @@ body {
   padding: 1.2cqw;
   box-sizing: border-box;
   overflow: hidden;
+  isolation: isolate;
   font-family: "Chakra Petch", sans-serif;
   color: #2b3a4a;
+  box-shadow: inset 0 0 1.2rem rgba(29, 48, 34, 0.16);
+}
+
+.gameboy-ecran::before,
+.gameboy-ecran::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+}
+
+.gameboy-ecran::before {
+  z-index: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 3px,
+    rgba(31, 51, 35, 0.1) 4px
+  );
+  opacity: 0.35;
+}
+
+.gameboy-ecran::after {
+  z-index: 2;
+  background: linear-gradient(
+    112deg,
+    transparent 34%,
+    rgba(247, 255, 224, 0.18) 49%,
+    transparent 63%
+  );
+  transform: translateX(-140%);
+  animation: lcd-glint 8s ease-in-out 1.2s infinite;
 }
 
 .gameboy-inscription .gameboy-ecran {
@@ -1040,6 +1093,8 @@ body {
 
 /* Le formulaire remplit tout l'écran */
 .gameboy-ecran form {
+  position: relative;
+  z-index: 1;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -1074,6 +1129,14 @@ body {
   border: 0.4cqw solid #2b3a4a;
   border-radius: 0;
   outline: none;
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.gameboy-ecran input:focus {
+  background-color: #e2f2c8;
+  box-shadow: 0 0 0 0.35cqw rgba(74, 113, 73, 0.36);
 }
 
 .gameboy-ecran input::placeholder {
@@ -1093,6 +1156,25 @@ body {
   border: 0.4cqw solid #2b3a4a;
   box-shadow: 0.5cqw 0.5cqw 0 #2b3a4a;
   cursor: pointer;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    filter 160ms ease;
+}
+
+.gameboy-ecran button:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-0.15rem);
+}
+
+.gameboy-ecran button:active:not(:disabled) {
+  box-shadow: 0.15cqw 0.15cqw 0 #2b3a4a;
+  transform: translate(0.2cqw, 0.2cqw);
+}
+
+.gameboy-ecran button:disabled {
+  cursor: wait;
+  opacity: 0.8;
 }
 
 .gameboy-ecran p {
@@ -1101,4 +1183,171 @@ body {
   font-size: 1.9cqw;
   text-transform: uppercase;
   opacity: 0.8;
+}
+
+.gameboy-success {
+  animation: gameboy-success 950ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.gameboy-success .gameboy-ecran {
+  animation: lcd-success 950ms ease both;
+}
+
+html.retro-booting,
+html.retro-booting body {
+  overflow: hidden;
+}
+
+html.retro-booting .accueil > h1,
+html.retro-booting .gameboy-inscription {
+  animation: fade-away 360ms ease both;
+  pointer-events: none;
+}
+
+html.retro-booting .gameboy-connexion {
+  z-index: 10;
+  pointer-events: none;
+  transform-origin: 49.45% 32.8%;
+  animation: zoom-into-lcd 1.25s cubic-bezier(0.65, 0, 0.12, 1) both;
+}
+
+html.retro-booting .gameboy-connexion .gameboy-ecran::after {
+  z-index: 2;
+  background: radial-gradient(circle, #f3ffd9 0%, #d7f0b4 56%, #adc29a 100%);
+  animation: lcd-boot 1.15s ease both;
+}
+
+html.retro-booting .gameboy-connexion .gameboy-ecran form {
+  animation: lcd-content-shutdown 300ms ease 180ms both;
+}
+
+.membre-console,
+.admin-console {
+  animation: page-arrive 760ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes gameboy-enter {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(1.6rem) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes lcd-glint {
+  0%,
+  68%,
+  100% {
+    transform: translateX(-140%);
+  }
+  84% {
+    transform: translateX(140%);
+  }
+}
+
+@keyframes gameboy-success {
+  0% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0 rgba(207, 255, 160, 0));
+  }
+  38% {
+    transform: scale(1.035);
+    filter: drop-shadow(0 0 1.8rem rgba(207, 255, 160, 0.9));
+  }
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0 rgba(207, 255, 160, 0));
+  }
+}
+
+@keyframes lcd-success {
+  0%,
+  100% {
+    background-color: #adc29a;
+  }
+  45% {
+    background-color: #e6ffc7;
+  }
+}
+
+@keyframes fade-away {
+  to {
+    opacity: 0;
+    filter: blur(8px);
+    transform: scale(0.96);
+  }
+}
+
+@keyframes zoom-into-lcd {
+  0% {
+    filter: brightness(1) saturate(1);
+    transform: scale(1);
+  }
+  20% {
+    filter: brightness(1.15) saturate(1.15);
+    transform: scale(1.035);
+  }
+  58% {
+    filter: brightness(1.3) saturate(1.2);
+    transform: scale(4.5);
+  }
+  100% {
+    filter: brightness(1.18) saturate(1.1);
+    transform: scale(16);
+  }
+}
+
+@keyframes lcd-boot {
+  0% {
+    opacity: 0;
+  }
+  34% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes lcd-content-shutdown {
+  to {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+@keyframes page-arrive {
+  from {
+    opacity: 0;
+    filter: blur(10px) brightness(1.25);
+    transform: scale(1.035);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0) brightness(1);
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gameboy,
+  .gameboy-inscription,
+  .gameboy-success,
+  .gameboy-success .gameboy-ecran,
+  .gameboy-ecran::after,
+  .membre-console,
+  .admin-console {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html.retro-booting .gameboy-connexion {
+    animation: none !important;
+    transform: none !important;
+  }
 }
