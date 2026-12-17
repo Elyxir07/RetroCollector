@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 
 type ReponseConnexion = {
@@ -14,6 +14,11 @@ export default function FormConnexion() {
   const [erreur, setErreur] = useState("");
   const [enCours, setEnCours] = useState(false);
   const [transitionEnCours, setTransitionEnCours] = useState(false);
+
+  useEffect(() => {
+    router.prefetch("/accueil", { kind: "full" });
+    router.prefetch("/accueil/admin", { kind: "full" });
+  }, [router]);
 
   // Envoie les identifiants au serveur Express, sans accéder à MySQL depuis le navigateur.
   async function seConnecter(event: FormEvent<HTMLFormElement>) {
@@ -62,12 +67,26 @@ export default function FormConnexion() {
 
       setTransitionEnCours(true);
       document.documentElement.classList.add("retro-booting");
+      const gameboy = document.querySelector<HTMLElement>(".gameboy-connexion");
+      const screen = gameboy?.querySelector<HTMLElement>(".gameboy-ecran");
+
+      if (gameboy && screen) {
+        const bounds = screen.getBoundingClientRect();
+        const offsetX = window.innerWidth / 2 - (bounds.left + bounds.width / 2);
+        const offsetY = window.innerHeight / 2 - (bounds.top + bounds.height / 2);
+
+        gameboy.style.setProperty("--screen-offset-x", `${offsetX}px`);
+        gameboy.style.setProperty("--screen-offset-y", `${offsetY}px`);
+        gameboy.style.setProperty("--screen-offset-mid-x", `${offsetX * 0.42}px`);
+        gameboy.style.setProperty("--screen-offset-mid-y", `${offsetY * 0.42}px`);
+      }
+
       window.setTimeout(() => {
         router.replace(destination);
         window.setTimeout(() => {
           document.documentElement.classList.remove("retro-booting");
         }, 900);
-      }, 1250);
+      }, 1800);
     } catch {
       setErreur("Impossible de contacter l'API. Vérifie qu'elle est démarrée.");
     } finally {

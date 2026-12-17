@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { ViewTransition } from "react";
 import { useEffect, useState } from "react";
 
 type DemandeInscription = {
@@ -181,218 +182,220 @@ export default function AccueilAdmin() {
   return (
     <main className="admin-console">
       <div className="admin-coque">
-        <div className="admin-ecran">
-          <nav className="admin-navigation" aria-label="Navigation principale">
-            <span aria-current="page">Accueil</span>
-            <Link href="/liste/consoles">Collection</Link>
-            <Link href="/liste/jeux">Catalogue</Link>
-            <Link href="/accueil/admin#demandes">Admin</Link>
-          </nav>
+        <ViewTransition name="retro-display" share="morph" default="none">
+          <div className="admin-ecran">
+            <nav className="admin-navigation" aria-label="Navigation principale">
+              <span aria-current="page">Accueil</span>
+              <Link href="/liste/consoles">Collection</Link>
+              <Link href="/liste/jeux">Catalogue</Link>
+              <Link href="/accueil/admin#demandes">Admin</Link>
+            </nav>
 
-          <div className="admin-contenu">
-            <section className="admin-apercu">
-              <h1>
-                <span>[</span> Retro Collector <span>]</span>
-              </h1>
+            <div className="admin-contenu">
+              <section className="admin-apercu">
+                <h1>
+                  <span>[</span> Retro Collector <span>]</span>
+                </h1>
 
-              <div className="admin-apercu-grille">
-                <div className="admin-cartes-stats">
-                  <article className="admin-carte-stat">
-                    <Image
-                      className="admin-stat-image"
-                      src="/images/admin/jeux-bdd.png"
-                      alt=""
-                      width={85}
-                      height={87}
-                    />
-                    <div>
-                      <span>Jeux en BDD</span>
-                      <strong>{statistiques?.total_jeux ?? "—"}</strong>
-                      <small>
-                        {statistiques?.total_consoles ?? "—"} consoles
-                      </small>
-                    </div>
-                  </article>
-                  <article className="admin-carte-stat">
-                    <Image
-                      className="admin-stat-image"
-                      src="/images/admin/transactions.png"
-                      alt=""
-                      width={99}
-                      height={92}
-                    />
-                    <div>
-                      <span>Transactions</span>
-                      <strong className="admin-stat-a-venir">À venir</strong>
-                      <small>Table à ajouter</small>
-                    </div>
-                  </article>
-                  <article className="admin-carte-stat">
-                    <Image
-                      className="admin-stat-image"
-                      src="/images/admin/membres-valides.png"
-                      alt=""
-                      width={78}
-                      height={91}
-                    />
-                    <div>
-                      <span>Membres validés</span>
-                      <strong>{statistiques?.total_membres ?? "—"}</strong>
-                      <small>
-                        {statistiques?.en_attente ?? "—"} en attente
-                      </small>
-                    </div>
-                  </article>
-                </div>
-
-                <div className="admin-graphique">
-                  <h2 className="admin-graphique-titre">
-                    Répartition des jeux par console
-                  </h2>
-                  <div className="admin-graphique-contenu">
-                    <svg
-                      className="admin-donut"
-                      viewBox="0 0 100 100"
-                      role="img"
-                      aria-label={`Répartition de ${totalJeuxRepartis} jeux par console`}
-                    >
-                      <circle
-                        className="admin-donut-fond"
-                        cx="50"
-                        cy="50"
-                        r="38"
+                <div className="admin-apercu-grille">
+                  <div className="admin-cartes-stats">
+                    <article className="admin-carte-stat">
+                      <Image
+                        className="admin-stat-image"
+                        src="/images/admin/jeux-bdd.png"
+                        alt=""
+                        width={85}
+                        height={87}
                       />
-                      {segmentsGraphique.map((segment) => (
+                      <div>
+                        <span>Jeux en BDD</span>
+                        <strong>{statistiques?.total_jeux ?? "—"}</strong>
+                        <small>
+                          {statistiques?.total_consoles ?? "—"} consoles
+                        </small>
+                      </div>
+                    </article>
+                    <article className="admin-carte-stat">
+                      <Image
+                        className="admin-stat-image"
+                        src="/images/admin/transactions.png"
+                        alt=""
+                        width={99}
+                        height={92}
+                      />
+                      <div>
+                        <span>Transactions</span>
+                        <strong className="admin-stat-a-venir">À venir</strong>
+                        <small>Table à ajouter</small>
+                      </div>
+                    </article>
+                    <article className="admin-carte-stat">
+                      <Image
+                        className="admin-stat-image"
+                        src="/images/admin/membres-valides.png"
+                        alt=""
+                        width={78}
+                        height={91}
+                      />
+                      <div>
+                        <span>Membres validés</span>
+                        <strong>{statistiques?.total_membres ?? "—"}</strong>
+                        <small>
+                          {statistiques?.en_attente ?? "—"} en attente
+                        </small>
+                      </div>
+                    </article>
+                  </div>
+
+                  <div className="admin-graphique">
+                    <h2 className="admin-graphique-titre">
+                      Répartition des jeux par console
+                    </h2>
+                    <div className="admin-graphique-contenu">
+                      <svg
+                        className="admin-donut"
+                        viewBox="0 0 100 100"
+                        role="img"
+                        aria-label={`Répartition de ${totalJeuxRepartis} jeux par console`}
+                      >
                         <circle
-                          key={segment.nom}
-                          className="admin-donut-segment"
+                          className="admin-donut-fond"
                           cx="50"
                           cy="50"
                           r="38"
-                          style={{ stroke: segment.couleur }}
-                          strokeDasharray={`${segment.longueur} ${perimetre - segment.longueur}`}
-                          strokeDashoffset={segment.decalage}
                         />
-                      ))}
-                      <text x="50" y="47" textAnchor="middle">
-                        {totalJeuxRepartis}
-                      </text>
-                      <text
-                        className="admin-donut-legende"
-                        x="50"
-                        y="59"
-                        textAnchor="middle"
-                      >
-                        jeux
-                      </text>
-                    </svg>
-                    <div className="admin-legende">
-                      {donneesGraphique.map((consoleInfo, index) => (
-                        <span key={consoleInfo.nom}>
-                          <i
-                            className="admin-point"
-                            style={{
-                              backgroundColor:
-                                COULEURS_GRAPHIQUE[
-                                  index % COULEURS_GRAPHIQUE.length
-                                ],
-                            }}
+                        {segmentsGraphique.map((segment) => (
+                          <circle
+                            key={segment.nom}
+                            className="admin-donut-segment"
+                            cx="50"
+                            cy="50"
+                            r="38"
+                            style={{ stroke: segment.couleur }}
+                            strokeDasharray={`${segment.longueur} ${perimetre - segment.longueur}`}
+                            strokeDashoffset={segment.decalage}
                           />
-                          {consoleInfo.nom}
-                        </span>
-                      ))}
+                        ))}
+                        <text x="50" y="47" textAnchor="middle">
+                          {totalJeuxRepartis}
+                        </text>
+                        <text
+                          className="admin-donut-legende"
+                          x="50"
+                          y="59"
+                          textAnchor="middle"
+                        >
+                          jeux
+                        </text>
+                      </svg>
+                      <div className="admin-legende">
+                        {donneesGraphique.map((consoleInfo, index) => (
+                          <span key={consoleInfo.nom}>
+                            <i
+                              className="admin-point"
+                              style={{
+                                backgroundColor:
+                                  COULEURS_GRAPHIQUE[
+                                    index % COULEURS_GRAPHIQUE.length
+                                  ],
+                              }}
+                            />
+                            {consoleInfo.nom}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            </section>
+              </section>
 
-            <aside className="admin-colonne">
-              <div className="admin-alerte">
-                <span aria-hidden="true">⚠</span>
-                <strong>
-                  {statistiques?.en_attente ?? demandes.length} inscription
-                  {(statistiques?.en_attente ?? demandes.length) === 1
-                    ? ""
-                    : "s"}{" "}
-                  en attente
-                </strong>
-                <a href="#demandes">Voir tout</a>
-              </div>
-
-              <section
-                id="demandes"
-                className="admin-demandes"
-                aria-labelledby="titre-demandes"
-              >
-                <div className="admin-demandes-entete">
-                  <h2 id="titre-demandes">À valider</h2>
-                  <span>{demandes.length}</span>
+              <aside className="admin-colonne">
+                <div className="admin-alerte">
+                  <span aria-hidden="true">⚠</span>
+                  <strong>
+                    {statistiques?.en_attente ?? demandes.length} inscription
+                    {(statistiques?.en_attente ?? demandes.length) === 1
+                      ? ""
+                      : "s"}{" "}
+                    en attente
+                  </strong>
+                  <a href="#demandes">Voir tout</a>
                 </div>
 
-                {chargement && <p>Chargement des inscriptions...</p>}
-                {erreur && <p role="alert">{erreur}</p>}
-                {message && <p role="status">{message}</p>}
+                <section
+                  id="demandes"
+                  className="admin-demandes"
+                  aria-labelledby="titre-demandes"
+                >
+                  <div className="admin-demandes-entete">
+                    <h2 id="titre-demandes">À valider</h2>
+                    <span>{demandes.length}</span>
+                  </div>
 
-                {!chargement && !erreur && demandes.length === 0 && (
-                  <p>Aucune inscription en attente.</p>
-                )}
+                  {chargement && <p>Chargement des inscriptions...</p>}
+                  {erreur && <p role="alert">{erreur}</p>}
+                  {message && <p role="status">{message}</p>}
 
-                {demandes.length > 0 && (
-                  <ul className="admin-liste-demandes">
-                    {demandes.map((demande) => (
-                      <li key={demande.id_utilisateur}>
-                        <div>
-                          <strong>{demande.pseudo}</strong>
-                          <span>{demande.email}</span>
-                        </div>
-                        <button
-                          type="button"
-                          disabled={
-                            validationEnCours === demande.id_utilisateur
-                          }
-                          onClick={() =>
-                            void validerInscription(demande.id_utilisateur)
-                          }
-                        >
-                          {validationEnCours === demande.id_utilisateur
-                            ? "..."
-                            : "Valider"}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </section>
+                  {!chargement && !erreur && demandes.length === 0 && (
+                    <p>Aucune inscription en attente.</p>
+                  )}
 
-              <section className="admin-maintenance">
-                <strong>Mode maintenance</strong>
-                <div>
-                  <button type="button" className="admin-toggle-actif" disabled>
-                    OFF
-                  </button>
-                  <button type="button" disabled>
-                    ON
-                  </button>
-                </div>
-                <small>À connecter plus tard</small>
-              </section>
+                  {demandes.length > 0 && (
+                    <ul className="admin-liste-demandes">
+                      {demandes.map((demande) => (
+                        <li key={demande.id_utilisateur}>
+                          <div>
+                            <strong>{demande.pseudo}</strong>
+                            <span>{demande.email}</span>
+                          </div>
+                          <button
+                            type="button"
+                            disabled={
+                              validationEnCours === demande.id_utilisateur
+                            }
+                            onClick={() =>
+                              void validerInscription(demande.id_utilisateur)
+                            }
+                          >
+                            {validationEnCours === demande.id_utilisateur
+                              ? "..."
+                              : "Valider"}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
 
-              <section className="admin-serveur">
-                <strong>
-                  Serveur :{" "}
-                  {chargement
-                    ? "VÉRIFICATION..."
-                    : apiDisponible
-                      ? "OK"
-                      : "HORS LIGNE"}
-                </strong>
-                <span>Ping : non mesuré</span>
-                <span>BDD : {statistiques ? "100% EN LIGNE" : "INCONNUE"}</span>
-              </section>
-            </aside>
+                <section className="admin-maintenance">
+                  <strong>Mode maintenance</strong>
+                  <div>
+                    <button type="button" className="admin-toggle-actif" disabled>
+                      OFF
+                    </button>
+                    <button type="button" disabled>
+                      ON
+                    </button>
+                  </div>
+                  <small>À connecter plus tard</small>
+                </section>
+
+                <section className="admin-serveur">
+                  <strong>
+                    Serveur :{" "}
+                    {chargement
+                      ? "VÉRIFICATION..."
+                      : apiDisponible
+                        ? "OK"
+                        : "HORS LIGNE"}
+                  </strong>
+                  <span>Ping : non mesuré</span>
+                  <span>BDD : {statistiques ? "100% EN LIGNE" : "INCONNUE"}</span>
+                </section>
+              </aside>
           </div>
         </div>
+        </ViewTransition>
       </div>
     </main>
   );
