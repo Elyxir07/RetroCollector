@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BoutonDeconnexion from "@/components/BoutonDeconnexion";
 
 export default function AccueilMembre() {
   return (
@@ -17,6 +18,7 @@ export default function AccueilMembre() {
             >
               Discuter avec l’admin
             </span>
+            <BoutonDeconnexion />
           </nav>
 
           <section className="membre-contenu" aria-labelledby="titre-membre">
